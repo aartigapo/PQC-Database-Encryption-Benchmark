@@ -1,0 +1,18 @@
+# PostgreSQL 16 for the PQC benchmark.
+# Start:  docker compose -f docker/docker-compose.yml up -d
+# Stop:   docker compose -f docker/docker-compose.yml down
+services:
+  postgres:
+    image: postgres:16
+    container_name: pqc-postgres
+    environment:
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: pqc_bench
+    ports:
+      - "5433:5432"            # 5433 on your machine, so it doesn't clash with any other Postgres
+    shm_size: 1gb              # Docker's default 64 MB of shared memory is too small for many connections
+    command: ["postgres", "-c", "max_connections=1100"]   # default is 100; the 1,000-client test needs more
+    volumes:
+      - pqc_pgdata:/var/lib/postgresql/data
+volumes:
+  pqc_pgdata:

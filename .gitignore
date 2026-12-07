@@ -1,0 +1,14 @@
+# MIMIC-IV data must never be committed (PhysioNet data use agreement)
+data/
+*.csv.gz
+mimic*/
+# Private keys
+keys/
+*.pem
+# Raw per-transaction timings are large; summary.csv is committed
+results/raw/
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc

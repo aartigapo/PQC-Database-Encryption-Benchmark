@@ -1,0 +1,20 @@
+Mode: pqc   (table holds 20,000 rows of this mode)
+
+== INSERT (rolled back) ==
+Insert on bench_records  (cost=0.00..0.01 rows=1 width=144) (actual time=0.088..0.089 rows=1 loops=1)
+  Buffers: shared hit=15 dirtied=1 written=1
+  ->  Result  (cost=0.00..0.01 rows=1 width=144) (actual time=0.007..0.007 rows=1 loops=1)
+        Buffers: shared hit=1
+Planning Time: 0.026 ms
+Execution Time: 0.103 ms
+
+== SELECT by id ==
+Index Scan using bench_records_pkey on bench_records  (cost=0.29..8.30 rows=1 width=1470) (actual time=0.006..0.007 rows=1 loops=1)
+  Index Cond: (id = '10000'::bigint)
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=22
+Planning Time: 0.099 ms
+Execution Time: 0.014 ms
+
+Table size with 20,000 rows: 32 MB
